@@ -25,4 +25,4 @@ The project strictly isolates user interface rendering from backend data persist
 
 ```text
  [ Catalog Entity ]   +   [ Actor Entity ]   =   [ Transaction Entity ]
- (Events Directory)   -> (Student Profiles)  ->   (RSVP Reservations)
+ (Events Directory)   -> (Student Profiles)  ->   (RSVP Reservations)"# event-arc" 
