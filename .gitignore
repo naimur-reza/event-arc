@@ -1,0 +1,9 @@
+# ---- Dependencies / build output ----
+node_modules/
+
+# ---- Environment variables (NEVER commit real credentials) ----
+.env
+
+# ---- OS junk ----
+.DS_Store
+Thumbs.db

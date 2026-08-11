@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EventArc — Campus Dashboard</title>
+
+    <!-- Tailwind v4 browser CDN (no build step) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Tailwind v4 theme + component classes -->
+    <style type="text/tailwindcss">
+      @theme {
+        --color-base: #0d1117; /* page background */
+        --color-surface: #161b22; /* cards / panels */
+        --color-elevated: #21262d; /* inputs / hover */
+        --color-line: #30363d; /* borders */
+        --color-accent: #58a6ff; /* primary accent */
+        --color-muted: #8b949e; /* secondary text */
+        --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      }
+
+      @layer components {
+        .panel {
+          @apply rounded-2xl bg-surface border border-line/60 p-6 shadow-xl shadow-black/20;
+        }
+        .field {
+          @apply w-full rounded-lg bg-elevated/70 border border-line px-4 py-2.5 text-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20 placeholder:text-muted [color-scheme:dark];
+        }
+        .label {
+          @apply block text-sm font-medium mb-1.5 text-[#c9d1d9];
+        }
+        .nav-btn {
+          @apply w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-muted transition-colors hover:bg-elevated hover:text-[#e6edf3] hover:translate-x-0.5;
+        }
+        .nav-btn-active {
+          @apply bg-accent/10 text-accent ring-1 ring-inset ring-accent/30 hover:text-accent hover:bg-accent/10;
+        }
+        .btn-primary {
+          @apply rounded-lg bg-accent hover:bg-[#79c0ff] active:scale-[0.98] transition px-6 py-2.5 font-semibold text-base shadow-lg shadow-accent/20;
+        }
+        .btn-ghost {
+          @apply rounded-lg bg-elevated/70 hover:bg-line transition-colors px-5 py-2.5 font-semibold text-[#e6edf3] border border-line;
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    class="min-h-screen bg-base text-[#e6edf3] antialiased [background-image:radial-gradient(60%_40%_at_70%_0%,rgba(88,166,255,0.08),transparent),radial-gradient(50%_40%_at_20%_100%,rgba(88,166,255,0.05),transparent)]"
+  >
+    <!-- SIDEBAR -->
+    <aside
+      id="sidebar"
+      class="fixed inset-y-0 left-0 z-40 w-64 bg-surface border-r border-line flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200"
+    >
+      <!-- Logo -->
+      <div class="px-5 py-5 border-b border-line flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-xl bg-gradient-to-br from-accent to-[#c084fc] grid place-items-center shadow-lg shadow-accent/30 shrink-0"
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#0d1117"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+            <path d="M12 14l2 2 -4 4" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-xl font-bold tracking-tight leading-none">
+            Event<span class="text-accent">Arc</span>
+          </span>
+          <p class="text-[11px] text-muted mt-1">Campus Dashboard</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 px-3 py-4 space-y-1" id="nav">
+        <button data-page="dashboard" class="nav-btn">
+          <span data-icon="dashboard"></span> Dashboard
+        </button>
+        <button data-page="events" class="nav-btn">
+          <span data-icon="events"></span> Browse Events
+        </button>
+        <button data-page="create" class="nav-btn">
+          <span data-icon="create"></span> Create Event
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Mobile overlay -->
+    <div
+      id="overlay"
+      class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden"
+    ></div>
+
+    <!-- MAIN AREA -->
+    <div class="lg:pl-64 flex flex-col min-h-screen">
+      <header
+        class="sticky top-0 z-20 bg-base/80 backdrop-blur border-b border-line"
+      >
+        <div class="flex items-center gap-3 px-5 py-4">
+          <button
+            id="btn-toggle-sidebar"
+            class="lg:hidden p-2 rounded-lg bg-elevated border border-line"
+            aria-label="Open menu"
+          >
+            <span data-icon="menu"></span>
+          </button>
+          <h1 id="page-title" class="text-xl font-semibold">Dashboard</h1>
+        </div>
+      </header>
+
+      <main class="flex-1 px-5 py-6">
+        <!-- PAGE: DASHBOARD -->
+        <section id="page-dashboard" class="page space-y-8">
+          <div
+            id="stat-cards"
+            class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
+          ></div>
+
+          <section class="panel">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-lg font-semibold">Upcoming events</h2>
+              <button
+                class="nav-btn text-sm text-accent hover:underline w-auto p-1"
+                data-page="events"
+              >
+                View all →
+              </button>
+            </div>
+            <div id="recent-list" class="space-y-3"></div>
+          </section>
+        </section>
+
+        <!-- PAGE: BROWSE EVENTS -->
+        <section id="page-events" class="page hidden space-y-6">
+          <section class="panel">
+            <div class="flex flex-wrap gap-3 items-end">
+              <div>
+                <label class="label" for="filter-dept">Department</label>
+                <select id="filter-dept" class="field">
+                  <option value="">All</option>
+                  <option>CSE</option>
+                  <option>BBA</option>
+                  <option>EEE</option>
+                  <option>ENGLISH</option>
+                </select>
+              </div>
+              <div>
+                <label class="label" for="filter-from">From</label>
+                <input id="filter-from" type="date" class="field" />
+              </div>
+              <div>
+                <label class="label" for="filter-to">To</label>
+                <input id="filter-to" type="date" class="field" />
+              </div>
+              <button id="btn-apply" class="btn-ghost">Apply</button>
+              <span id="feed-status" class="text-sm text-muted"></span>
+            </div>
+          </section>
+
+          <section
+            id="event-list"
+            class="grid grid-cols-1 md:grid-cols-2 gap-5"
+          ></section>
+        </section>
+
+        <!-- PAGE: CREATE EVENT -->
+        <section id="page-create" class="page hidden">
+          <div class="max-w-2xl panel">
+            <h2 class="text-xl font-semibold mb-6">Publish a new event</h2>
+
+            <form
+              id="create-form"
+              class="grid grid-cols-1 md:grid-cols-2 gap-4"
+            >
+              <div class="md:col-span-2">
+                <label class="label" for="title">Title</label>
+                <input
+                  id="title"
+                  type="text"
+                  required
+                  placeholder="e.g. CSE Workshop"
+                  class="field"
+                />
+              </div>
+              <div class="md:col-span-2">
+                <label class="label" for="description">Description</label>
+                <textarea
+                  id="description"
+                  required
+                  rows="3"
+                  placeholder="Short description of the event"
+                  class="field"
+                ></textarea>
+              </div>
+              <div>
+                <label class="label" for="event_date">Date &amp; time</label>
+                <input
+                  id="event_date"
+                  type="datetime-local"
+                  required
+                  class="field"
+                />
+              </div>
+              <div>
+                <label class="label" for="venue">Venue</label>
+                <input
+                  id="venue"
+                  type="text"
+                  required
+                  placeholder="e.g. Lab-404"
+                  class="field"
+                />
+              </div>
+              <div>
+                <label class="label" for="max_seats">Max seats</label>
+                <input
+                  id="max_seats"
+                  type="number"
+                  min="1"
+                  required
+                  value="40"
+                  class="field"
+                />
+              </div>
+              <!-- Demo creator (user_id 1) until login arrives in Module 2 -->
+              <input type="hidden" id="created_by" value="1" />
+
+              <div class="md:col-span-2 flex items-center gap-3 pt-2">
+                <button type="submit" class="btn-primary">Create event</button>
+                <span id="form-status" class="text-sm text-muted"></span>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

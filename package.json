@@ -1,0 +1,17 @@
+{
+  "name": "event-arc",
+  "version": "0.1.0",
+  "description": "EventArc - a centralized, decoupled campus event discovery & RSVP portal (DBMS Lab project)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  }
+}
