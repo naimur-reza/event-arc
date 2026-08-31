@@ -1,71 +1,156 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EventArc — Campus Dashboard</title>
+    <title>EventArc — Campus Event Discovery &amp; RSVP Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- Tailwind v4 browser CDN (no build step) -->
+    <!-- Tailwind v4 browser CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-    <!-- Tailwind v4 theme + component classes -->
     <style type="text/tailwindcss">
       @theme {
-        --color-base: #0d1117; /* page background */
-        --color-surface: #161b22; /* cards / panels */
-        --color-elevated: #21262d; /* inputs / hover */
-        --color-line: #30363d; /* borders */
-        --color-accent: #58a6ff; /* primary accent */
-        --color-muted: #8b949e; /* secondary text */
-        --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+        --color-base: #090d16;
+        --color-surface: #111827;
+        --color-elevated: #1e293b;
+        --color-elevated-hover: #334155;
+        --color-line: #334155;
+        --color-accent: #38bdf8;
+        --color-accent-hover: #7dd3fc;
+        --color-emerald: #10b981;
+        --color-amber: #f59e0b;
+        --color-rose: #f43f5e;
+        --color-muted: #94a3b8;
+        --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, monospace;
       }
 
       @layer components {
         .panel {
-          @apply rounded-2xl bg-surface border border-line/60 p-6 shadow-xl shadow-black/20;
+          @apply rounded-2xl bg-surface/90 backdrop-blur-md border border-line/70 p-6 shadow-xl shadow-black/30;
         }
         .field {
-          @apply w-full rounded-lg bg-elevated/70 border border-line px-4 py-2.5 text-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20 placeholder:text-muted [color-scheme:dark];
+          @apply w-full rounded-xl bg-elevated/80 border border-line/80 px-4 py-2.5 text-sm text-slate-100 outline-none transition duration-150 focus:border-accent focus:ring-2 focus:ring-accent/20 placeholder:text-muted [color-scheme:dark];
         }
         .label {
-          @apply block text-sm font-medium mb-1.5 text-[#c9d1d9];
+          @apply block text-xs font-semibold uppercase tracking-wider mb-1.5 text-slate-300;
         }
         .nav-btn {
-          @apply w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-muted transition-colors hover:bg-elevated hover:text-[#e6edf3] hover:translate-x-0.5;
+          @apply w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-muted transition-all duration-150 hover:bg-elevated hover:text-slate-100;
         }
         .nav-btn-active {
-          @apply bg-accent/10 text-accent ring-1 ring-inset ring-accent/30 hover:text-accent hover:bg-accent/10;
+          @apply bg-accent/15 text-accent font-semibold ring-1 ring-inset ring-accent/40 hover:bg-accent/20 hover:text-accent;
         }
         .btn-primary {
-          @apply rounded-lg bg-accent hover:bg-[#79c0ff] active:scale-[0.98] transition px-6 py-2.5 font-semibold text-base shadow-lg shadow-accent/20;
+          @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent text-slate-950 font-bold px-5 py-2.5 text-sm hover:bg-accent-hover active:scale-[0.98] transition shadow-lg shadow-accent/25 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-accent disabled:active:scale-100;
+        }
+        .btn-success {
+          @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 text-slate-950 font-bold px-5 py-2.5 text-sm hover:bg-emerald-400 active:scale-[0.98] transition shadow-lg shadow-emerald-500/25 cursor-pointer;
         }
         .btn-ghost {
-          @apply rounded-lg bg-elevated/70 hover:bg-line transition-colors px-5 py-2.5 font-semibold text-[#e6edf3] border border-line;
+          @apply inline-flex items-center justify-center gap-2 rounded-xl bg-elevated/80 hover:bg-line transition px-4 py-2.5 font-semibold text-sm text-slate-200 border border-line cursor-pointer;
+        }
+        .btn-danger {
+          @apply inline-flex items-center justify-center gap-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-semibold px-4 py-2 text-sm transition cursor-pointer;
+        }
+        .badge {
+          @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wide uppercase;
+        }
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #090d16;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #475569;
+      }
+
+      /* Print stylesheet for Live Organizer Roster */
+      @media print {
+        body {
+          background: #ffffff !important;
+          color: #000000 !important;
+        }
+        #sidebar,
+        header,
+        #overlay,
+        #toast-container,
+        .no-print {
+          display: none !important;
+        }
+        .lg\:pl-64 {
+          padding-left: 0 !important;
+        }
+        #modal-roster {
+          position: static !important;
+          display: block !important;
+          background: transparent !important;
+          padding: 0 !important;
+        }
+        #modal-roster-content {
+          box-shadow: none !important;
+          border: none !important;
+          background: transparent !important;
+          color: #000000 !important;
+          max-width: 100% !important;
+          padding: 0 !important;
+        }
+        table {
+          width: 100% !important;
+          border-collapse: collapse !important;
+          color: #000000 !important;
+        }
+        th,
+        td {
+          border: 1px solid #cbd5e1 !important;
+          color: #000000 !important;
+          padding: 8px !important;
+        }
+        th {
+          background-color: #f1f5f9 !important;
+        }
+        .print-only {
+          display: block !important;
         }
       }
     </style>
   </head>
 
   <body
-    class="min-h-screen bg-base text-[#e6edf3] antialiased [background-image:radial-gradient(60%_40%_at_70%_0%,rgba(88,166,255,0.08),transparent),radial-gradient(50%_40%_at_20%_100%,rgba(88,166,255,0.05),transparent)]"
+    class="min-h-screen bg-base text-slate-100 font-sans antialiased [background-image:radial-gradient(70%_50%_at_80%_0%,rgba(56,189,248,0.1),transparent),radial-gradient(60%_40%_at_10%_100%,rgba(99,102,241,0.08),transparent)]"
   >
-    <!-- SIDEBAR -->
-    <aside
-      id="sidebar"
-      class="fixed inset-y-0 left-0 z-40 w-64 bg-surface border-r border-line flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200"
+    <!-- ============================================================ -->
+    <!-- AUTH SCREEN -->
+    <!-- ============================================================ -->
+    <section
+      id="auth-screen"
+      class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6"
     >
-      <!-- Logo -->
-      <div class="px-5 py-5 border-b border-line flex items-center gap-3">
+      <div class="w-full max-w-lg mb-4 text-center">
         <div
-          class="w-10 h-10 rounded-xl bg-gradient-to-br from-accent to-[#c084fc] grid place-items-center shadow-lg shadow-accent/30 shrink-0"
+          class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-accent to-indigo-500 shadow-xl shadow-accent/20 mb-3"
         >
           <svg
-            width="22"
-            height="22"
+            class="w-7 h-7 text-slate-950"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#0d1117"
-            stroke-width="2"
+            stroke="currentColor"
+            stroke-width="2.5"
             stroke-linecap="round"
             stroke-linejoin="round"
           >
@@ -76,177 +161,821 @@
             <path d="M12 14l2 2 -4 4" />
           </svg>
         </div>
-        <div>
-          <span class="text-xl font-bold tracking-tight leading-none">
-            Event<span class="text-accent">Arc</span>
-          </span>
-          <p class="text-[11px] text-muted mt-1">Campus Dashboard</p>
-        </div>
+        <h1 class="text-3xl font-extrabold tracking-tight">
+          Event<span class="text-accent">Arc</span>
+        </h1>
+        <p class="text-sm text-muted mt-1">
+          Campus Event Discovery &amp; Transactional RSVP Portal
+        </p>
       </div>
 
-      <!-- Navigation -->
-      <nav class="flex-1 px-3 py-4 space-y-1" id="nav">
-        <button data-page="dashboard" class="nav-btn">
-          <span data-icon="dashboard"></span> Dashboard
-        </button>
-        <button data-page="events" class="nav-btn">
-          <span data-icon="events"></span> Browse Events
-        </button>
-        <button data-page="create" class="nav-btn">
-          <span data-icon="create"></span> Create Event
-        </button>
-      </nav>
-    </aside>
-
-    <!-- Mobile overlay -->
-    <div
-      id="overlay"
-      class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden"
-    ></div>
-
-    <!-- MAIN AREA -->
-    <div class="lg:pl-64 flex flex-col min-h-screen">
-      <header
-        class="sticky top-0 z-20 bg-base/80 backdrop-blur border-b border-line"
-      >
-        <div class="flex items-center gap-3 px-5 py-4">
+      <div class="panel max-w-lg w-full">
+        <!-- Auth Tabs -->
+        <div
+          class="flex gap-1.5 mb-6 rounded-xl bg-elevated/80 p-1.5 border border-line"
+        >
           <button
-            id="btn-toggle-sidebar"
-            class="lg:hidden p-2 rounded-lg bg-elevated border border-line"
-            aria-label="Open menu"
+            type="button"
+            class="flex-1 rounded-lg py-2.5 text-sm font-bold bg-accent text-slate-950 transition cursor-pointer"
+            data-auth-tab="login"
           >
-            <span data-icon="menu"></span>
+            Sign In
           </button>
-          <h1 id="page-title" class="text-xl font-semibold">Dashboard</h1>
+          <button
+            type="button"
+            class="flex-1 rounded-lg py-2.5 text-sm font-semibold text-muted hover:text-slate-200 transition cursor-pointer"
+            data-auth-tab="signup"
+          >
+            Create Account
+          </button>
         </div>
-      </header>
 
-      <main class="flex-1 px-5 py-6">
-        <!-- PAGE: DASHBOARD -->
-        <section id="page-dashboard" class="page space-y-8">
+        <!-- Quick Demo Switcher -->
+        <div class="mb-5 p-3 rounded-xl bg-elevated/50 border border-line/60">
+          <p
+            class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2 flex items-center gap-1.5"
+          >
+            <svg
+              class="w-3.5 h-3.5 text-accent"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polygon
+                points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
+              ></polygon>
+            </svg>
+            Quick Fill Demo Accounts:
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              id="demo-cr-1"
+              class="text-xs px-2.5 py-1 rounded-lg bg-surface border border-accent/40 text-accent hover:bg-accent/15 transition cursor-pointer font-medium"
+            >
+              👑 Naimur (CR · CSE)
+            </button>
+            <button
+              type="button"
+              id="demo-student-1"
+              class="text-xs px-2.5 py-1 rounded-lg bg-surface border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/15 transition cursor-pointer font-medium"
+            >
+              🎓 Tahsin (Student · CSE)
+            </button>
+            <button
+              type="button"
+              id="demo-student-2"
+              class="text-xs px-2.5 py-1 rounded-lg bg-surface border border-purple-500/40 text-purple-300 hover:bg-purple-500/15 transition cursor-pointer font-medium"
+            >
+              🎓 Nusrat (Student · BBA)
+            </button>
+          </div>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label class="label" for="login-campus">Campus ID or Email</label>
+            <input
+              id="login-campus"
+              type="text"
+              class="field font-mono"
+              placeholder="11-digit ID or @nub.ac.bd email"
+              required
+            />
+          </div>
+          <div>
+            <label class="label" for="login-password">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              class="field"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 text-base">
+            Sign In to Portal
+          </button>
+          <p id="login-status" class="text-xs text-center text-muted min-h-4"></p>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="signup-form" class="space-y-4 hidden">
+          <div>
+            <label class="label" for="signup-name">Full Name</label>
+            <input
+              id="signup-name"
+              type="text"
+              class="field"
+              placeholder="e.g. Naimur Reza"
+              required
+            />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="label" for="signup-campus">11-Digit Campus ID</label>
+              <input
+                id="signup-campus"
+                type="text"
+                maxlength="11"
+                class="field font-mono"
+                placeholder="42250303007"
+                required
+              />
+            </div>
+            <div>
+              <label class="label" for="signup-department">Department</label>
+              <select id="signup-department" class="field" required>
+                <option value="CSE">CSE</option>
+                <option value="BBA">BBA</option>
+                <option value="EEE">EEE</option>
+                <option value="ENGLISH">ENGLISH</option>
+                <option value="LAW">LAW</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="label" for="signup-email">University Email</label>
+            <input
+              id="signup-email"
+              type="email"
+              class="field font-mono"
+              placeholder="student@nub.ac.bd"
+              required
+            />
+            <p class="text-[11px] text-muted mt-1">Must end with @nub.ac.bd</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="label" for="signup-role">Institutional Role</label>
+              <select id="signup-role" class="field">
+                <option value="student">Student (Attendee)</option>
+                <option value="cr">Class Representative (CR)</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="signup-password">Password</label>
+              <input
+                id="signup-password"
+                type="password"
+                minlength="6"
+                class="field"
+                placeholder="Min 6 characters"
+                required
+              />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 text-base">
+            Create University Account
+          </button>
+          <p
+            id="signup-status"
+            class="text-xs text-center text-muted min-h-4"
+          ></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MAIN APP SHELL -->
+    <!-- ============================================================ -->
+    <div id="app-shell" class="hidden min-h-screen">
+      <!-- SIDEBAR -->
+      <aside
+        id="sidebar"
+        class="fixed inset-y-0 left-0 z-40 w-64 bg-surface/95 backdrop-blur-xl border-r border-line flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200"
+      >
+        <!-- App Brand Header -->
+        <div class="px-5 py-5 border-b border-line flex items-center gap-3">
           <div
-            id="stat-cards"
-            class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
-          ></div>
+            class="w-10 h-10 rounded-xl bg-gradient-to-tr from-accent to-indigo-500 grid place-items-center shadow-lg shadow-accent/25 shrink-0"
+          >
+            <svg
+              class="w-5 h-5 text-slate-950"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+              <path d="M12 14l2 2 -4 4" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-xl font-black tracking-tight leading-none">
+              Event<span class="text-accent">Arc</span>
+            </span>
+            <p class="text-[10px] uppercase font-bold tracking-wider text-muted mt-0.5">
+              NUB Campus Portal
+            </p>
+          </div>
+        </div>
 
-          <section class="panel">
-            <div class="flex items-center justify-between mb-4">
-              <h2 class="text-lg font-semibold">Upcoming events</h2>
-              <button
-                class="nav-btn text-sm text-accent hover:underline w-auto p-1"
-                data-page="events"
+        <!-- Navigation Links -->
+        <nav class="flex-1 px-3 py-4 space-y-1.5" id="nav">
+          <button data-page="dashboard" class="nav-btn">
+            <span data-icon="dashboard"></span>
+            <span>Dashboard</span>
+          </button>
+          <button data-page="events" class="nav-btn">
+            <span data-icon="events"></span>
+            <span>Browse Events</span>
+          </button>
+          <!-- Student only nav -->
+          <button data-page="my-rsvps" id="nav-my-rsvps" class="nav-btn">
+            <span data-icon="ticket"></span>
+            <span>My RSVPs</span>
+            <span
+              id="badge-my-rsvps"
+              class="ml-auto px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-400 hidden"
+              >0</span
+            >
+          </button>
+          <!-- CR only nav -->
+          <button data-page="my-events" id="nav-my-events" class="nav-btn hidden">
+            <span data-icon="roster"></span>
+            <span>My Events &amp; Rosters</span>
+          </button>
+          <button data-page="create" id="nav-create" class="nav-btn hidden">
+            <span data-icon="create"></span>
+            <span>Publish Event</span>
+          </button>
+        </nav>
+
+        <!-- User profile in sidebar footer -->
+        <div class="p-3 border-t border-line space-y-2">
+          <div class="p-2.5 rounded-xl bg-elevated/70 border border-line/60 flex items-center gap-3">
+            <div
+              id="sidebar-user-avatar"
+              class="w-9 h-9 rounded-full bg-accent/20 border border-accent/40 text-accent font-bold text-xs flex items-center justify-center shrink-0"
+            >
+              U
+            </div>
+            <div class="min-w-0 flex-1">
+              <p id="sidebar-user-name" class="text-sm font-bold truncate text-slate-100">
+                User Name
+              </p>
+              <p id="sidebar-user-dept" class="text-xs text-muted truncate">
+                CSE · 42250303007
+              </p>
+            </div>
+          </div>
+          <button
+            id="logout-btn"
+            class="nav-btn text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 border border-rose-500/20 cursor-pointer"
+          >
+            <span data-icon="logout"></span>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Mobile Backdrop Overlay -->
+      <div
+        id="overlay"
+        class="fixed inset-0 bg-black/70 backdrop-blur-xs z-30 hidden lg:hidden"
+      ></div>
+
+      <!-- MAIN CONTENT CONTAINER -->
+      <div class="lg:pl-64 flex flex-col min-h-screen">
+        <!-- TOP HEADER -->
+        <header
+          class="sticky top-0 z-20 bg-base/85 backdrop-blur-md border-b border-line px-5 py-3.5 flex items-center justify-between gap-4"
+        >
+          <div class="flex items-center gap-3">
+            <button
+              id="btn-toggle-sidebar"
+              class="lg:hidden p-2 rounded-xl bg-elevated border border-line text-slate-200 hover:text-white"
+              aria-label="Toggle Navigation"
+            >
+              <span data-icon="menu"></span>
+            </button>
+            <div>
+              <h1 id="page-title" class="text-xl font-extrabold tracking-tight">
+                Dashboard
+              </h1>
+              <p id="page-subtitle" class="text-xs text-muted hidden sm:block">
+                Campus Events &amp; Reservations
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <!-- User Role Badge -->
+            <div
+              id="role-pill"
+              class="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-line bg-elevated/70"
+            >
+              <span
+                id="header-role-badge"
+                class="badge bg-accent/20 text-accent border border-accent/40"
+                >STUDENT</span
               >
-                View all →
+              <span id="header-user-name" class="text-xs font-semibold text-slate-200 hidden sm:inline"
+                >User</span
+              >
+            </div>
+          </div>
+        </header>
+
+        <!-- MAIN PAGES AREA -->
+        <main class="flex-1 px-4 sm:px-6 py-6 max-w-7xl w-full mx-auto">
+          <!-- ============================================================ -->
+          <!-- PAGE: DASHBOARD -->
+          <!-- ============================================================ -->
+          <section id="page-dashboard" class="page space-y-6">
+            <!-- Banner -->
+            <div
+              id="dashboard-welcome-banner"
+              class="panel relative overflow-hidden bg-gradient-to-r from-surface via-elevated to-surface border border-accent/30"
+            >
+              <div
+                class="absolute -right-10 -bottom-10 w-48 h-48 bg-accent/10 rounded-full blur-2xl pointer-events-none"
+              ></div>
+              <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="badge bg-accent/20 text-accent border border-accent/30"
+                      >Institutional Portal</span
+                    >
+                    <span class="text-xs text-muted" id="current-date-display"></span>
+                  </div>
+                  <h2 class="text-2xl font-bold text-slate-100" id="welcome-title">
+                    Welcome to EventArc
+                  </h2>
+                  <p class="text-sm text-muted mt-1 max-w-xl">
+                    Discover departmental seminars, workshops, and student gatherings. Reserve your seat with one click or manage verified attendee rosters.
+                  </p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button class="btn-primary" data-page="events">
+                    <span>Browse All Events</span> →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- STATS CARDS -->
+            <div
+              id="stat-cards"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+            ></div>
+
+            <!-- TWO COLUMN PREVIEWS -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <!-- Left 2 Cols: Upcoming Events Feed -->
+              <div class="lg:col-span-2 panel space-y-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-base font-bold text-slate-100">
+                      Upcoming Campus Events
+                    </h3>
+                    <p class="text-xs text-muted">Next events happening at NUB</p>
+                  </div>
+                  <button
+                    class="text-xs font-bold text-accent hover:underline flex items-center gap-1 cursor-pointer"
+                    data-page="events"
+                  >
+                    View catalog →
+                  </button>
+                </div>
+                <div id="dashboard-recent-list" class="space-y-3"></div>
+              </div>
+
+              <!-- Right 1 Col: Role Quick Action Card -->
+              <div class="panel space-y-4">
+                <h3 class="text-base font-bold text-slate-100" id="dashboard-role-panel-title">
+                  My Activity
+                </h3>
+                <div id="dashboard-role-panel-content" class="space-y-3"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================ -->
+          <!-- PAGE: BROWSE EVENTS -->
+          <!-- ============================================================ -->
+          <section id="page-events" class="page hidden space-y-6">
+            <!-- Filter & Search Toolbar -->
+            <div class="panel !p-4 sm:!p-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+                <!-- Keyword search -->
+                <div class="lg:col-span-4">
+                  <label class="label" for="filter-search">Search Keyword</label>
+                  <div class="relative">
+                    <input
+                      id="filter-search"
+                      type="text"
+                      class="field pl-9"
+                      placeholder="Title, venue, topic, or organizer..."
+                    />
+                    <svg
+                      class="w-4 h-4 text-muted absolute left-3 top-3"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Department dropdown -->
+                <div class="lg:col-span-2">
+                  <label class="label" for="filter-dept">Department</label>
+                  <select id="filter-dept" class="field">
+                    <option value="">All Departments</option>
+                    <option value="CSE">CSE</option>
+                    <option value="BBA">BBA</option>
+                    <option value="EEE">EEE</option>
+                    <option value="ENGLISH">ENGLISH</option>
+                    <option value="LAW">LAW</option>
+                  </select>
+                </div>
+
+                <!-- Status Filter -->
+                <div class="lg:col-span-2">
+                  <label class="label" for="filter-status">Availability</label>
+                  <select id="filter-status" class="field">
+                    <option value="">All Events</option>
+                    <option value="open">Available Seats Only</option>
+                    <option value="full">Fully Booked</option>
+                  </select>
+                </div>
+
+                <!-- Date Range From -->
+                <div class="lg:col-span-2">
+                  <label class="label" for="filter-from">From Date</label>
+                  <input id="filter-from" type="date" class="field" />
+                </div>
+
+                <!-- Date Range To -->
+                <div class="lg:col-span-2">
+                  <label class="label" for="filter-to">To Date</label>
+                  <input id="filter-to" type="date" class="field" />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-line/60">
+                <div class="flex items-center gap-2">
+                  <button id="btn-apply-filters" class="btn-primary !py-2">
+                    Apply Filters
+                  </button>
+                  <button id="btn-reset-filters" class="btn-ghost !py-2">
+                    Reset
+                  </button>
+                </div>
+                <span id="feed-status-badge" class="text-xs font-semibold text-muted"></span>
+              </div>
+            </div>
+
+            <!-- Event Cards Grid -->
+            <div
+              id="event-list"
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+            ></div>
+          </section>
+
+          <!-- ============================================================ -->
+          <!-- PAGE: MY RSVPS (Student View) -->
+          <!-- ============================================================ -->
+          <section id="page-my-rsvps" class="page hidden space-y-6">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-xl font-bold text-slate-100">
+                  My Active Reservations
+                </h2>
+                <p class="text-xs text-muted">
+                  Events you have confirmed a seat for. Show your reservation at the venue check-in desk.
+                </p>
+              </div>
+              <button class="btn-ghost" data-page="events">
+                + Browse More Events
               </button>
             </div>
-            <div id="recent-list" class="space-y-3"></div>
+            <div
+              id="my-rsvps-list"
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+            ></div>
           </section>
-        </section>
 
-        <!-- PAGE: BROWSE EVENTS -->
-        <section id="page-events" class="page hidden space-y-6">
-          <section class="panel">
-            <div class="flex flex-wrap gap-3 items-end">
+          <!-- ============================================================ -->
+          <!-- PAGE: MY EVENTS & ROSTERS (CR View) -->
+          <!-- ============================================================ -->
+          <section id="page-my-events" class="page hidden space-y-6">
+            <div class="flex items-center justify-between">
               <div>
-                <label class="label" for="filter-dept">Department</label>
-                <select id="filter-dept" class="field">
-                  <option value="">All</option>
-                  <option>CSE</option>
-                  <option>BBA</option>
-                  <option>EEE</option>
-                  <option>ENGLISH</option>
-                </select>
+                <h2 class="text-xl font-bold text-slate-100">
+                  My Published Events &amp; Attendee Rosters
+                </h2>
+                <p class="text-xs text-muted">
+                  Manage events you organized, track live registrations, and print attendee verification sheets.
+                </p>
               </div>
-              <div>
-                <label class="label" for="filter-from">From</label>
-                <input id="filter-from" type="date" class="field" />
+              <button class="btn-primary" data-page="create">
+                + Publish New Event
+              </button>
+            </div>
+            <div
+              id="my-events-list"
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+            ></div>
+          </section>
+
+          <!-- ============================================================ -->
+          <!-- PAGE: CREATE EVENT (CR View) -->
+          <!-- ============================================================ -->
+          <section id="page-create" class="page hidden space-y-6">
+            <div class="max-w-2xl mx-auto panel">
+              <div class="mb-6 pb-4 border-b border-line">
+                <span class="badge bg-accent/20 text-accent border border-accent/30 mb-1"
+                  >Organizer Console</span
+                >
+                <h2 class="text-2xl font-bold text-slate-100">
+                  Publish a Campus Event
+                </h2>
+                <p class="text-xs text-muted mt-1">
+                  Create an institutional event with an enforced seat capacity ceiling.
+                </p>
               </div>
-              <div>
-                <label class="label" for="filter-to">To</label>
-                <input id="filter-to" type="date" class="field" />
-              </div>
-              <button id="btn-apply" class="btn-ghost">Apply</button>
-              <span id="feed-status" class="text-sm text-muted"></span>
+
+              <form id="create-form" class="space-y-4">
+                <div>
+                  <label class="label" for="create-title">Event Title *</label>
+                  <input
+                    id="create-title"
+                    type="text"
+                    required
+                    placeholder="e.g. CSE Modern AI &amp; LLM Seminar"
+                    class="field"
+                  />
+                </div>
+
+                <div>
+                  <label class="label" for="create-description"
+                    >Description &amp; Agenda *</label
+                  >
+                  <textarea
+                    id="create-description"
+                    required
+                    rows="3"
+                    placeholder="Outline what students will learn, guest speakers, prerequisites..."
+                    class="field"
+                  ></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="label" for="create-event_date"
+                      >Event Date &amp; Time *</label
+                    >
+                    <input
+                      id="create-event_date"
+                      type="datetime-local"
+                      required
+                      class="field"
+                    />
+                  </div>
+                  <div>
+                    <label class="label" for="create-venue"
+                      >Venue / Room *</label
+                    >
+                    <input
+                      id="create-venue"
+                      type="text"
+                      required
+                      placeholder="e.g. Auditorium-201, Lab-404"
+                      class="field"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="label" for="create-max_seats"
+                    >Hard Capacity Ceiling (Max Seats) *</label
+                  >
+                  <input
+                    id="create-max_seats"
+                    type="number"
+                    min="1"
+                    max="10000"
+                    required
+                    value="50"
+                    class="field font-mono"
+                  />
+                  <p class="text-[11px] text-muted mt-1">
+                    RSVPs will automatically close once this limit is reached.
+                  </p>
+                </div>
+
+                <div class="flex items-center gap-3 pt-4 border-t border-line">
+                  <button type="submit" class="btn-primary" id="btn-create-submit">
+                    Publish Campus Event
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-ghost"
+                    onclick="goTo('events')"
+                  >
+                    Cancel
+                  </button>
+                  <span id="create-status" class="text-xs text-muted"></span>
+                </div>
+              </form>
             </div>
           </section>
-
-          <section
-            id="event-list"
-            class="grid grid-cols-1 md:grid-cols-2 gap-5"
-          ></section>
-        </section>
-
-        <!-- PAGE: CREATE EVENT -->
-        <section id="page-create" class="page hidden">
-          <div class="max-w-2xl panel">
-            <h2 class="text-xl font-semibold mb-6">Publish a new event</h2>
-
-            <form
-              id="create-form"
-              class="grid grid-cols-1 md:grid-cols-2 gap-4"
-            >
-              <div class="md:col-span-2">
-                <label class="label" for="title">Title</label>
-                <input
-                  id="title"
-                  type="text"
-                  required
-                  placeholder="e.g. CSE Workshop"
-                  class="field"
-                />
-              </div>
-              <div class="md:col-span-2">
-                <label class="label" for="description">Description</label>
-                <textarea
-                  id="description"
-                  required
-                  rows="3"
-                  placeholder="Short description of the event"
-                  class="field"
-                ></textarea>
-              </div>
-              <div>
-                <label class="label" for="event_date">Date &amp; time</label>
-                <input
-                  id="event_date"
-                  type="datetime-local"
-                  required
-                  class="field"
-                />
-              </div>
-              <div>
-                <label class="label" for="venue">Venue</label>
-                <input
-                  id="venue"
-                  type="text"
-                  required
-                  placeholder="e.g. Lab-404"
-                  class="field"
-                />
-              </div>
-              <div>
-                <label class="label" for="max_seats">Max seats</label>
-                <input
-                  id="max_seats"
-                  type="number"
-                  min="1"
-                  required
-                  value="40"
-                  class="field"
-                />
-              </div>
-              <!-- Demo creator (user_id 1) until login arrives in Module 2 -->
-              <input type="hidden" id="created_by" value="1" />
-
-              <div class="md:col-span-2 flex items-center gap-3 pt-2">
-                <button type="submit" class="btn-primary">Create event</button>
-                <span id="form-status" class="text-sm text-muted"></span>
-              </div>
-            </form>
-          </div>
-        </section>
-      </main>
+        </main>
+      </div>
     </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: LIVE ORGANIZER ROSTER (Module C requirement) -->
+    <!-- ============================================================ -->
+    <div
+      id="modal-roster"
+      class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 hidden"
+    >
+      <div
+        id="modal-roster-content"
+        class="panel max-w-4xl w-full max-h-[90vh] flex flex-col bg-surface border border-accent/40 shadow-2xl"
+      >
+        <!-- Modal Header -->
+        <div class="flex items-start justify-between pb-4 border-b border-line gap-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="badge bg-accent/20 text-accent border border-accent/40"
+                >Verified Attendee Matrix</span
+              >
+              <span id="roster-live-badge" class="badge bg-emerald-500/20 text-emerald-400"
+                >Live Sync</span
+              >
+            </div>
+            <h3 id="roster-event-title" class="text-xl font-bold text-slate-100">
+              Event Attendee Roster
+            </h3>
+            <p id="roster-event-meta" class="text-xs text-muted mt-0.5">
+              Auditorium-201 · Oct 10, 2026
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btn-close-roster"
+            class="p-2 rounded-lg bg-elevated hover:bg-line text-muted hover:text-white transition cursor-pointer no-print"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Roster Summary Bar -->
+        <div
+          class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-3 my-3 px-4 rounded-xl bg-elevated/60 border border-line/60 text-xs"
+        >
+          <div>
+            <span class="text-muted block">Max Capacity:</span>
+            <span id="roster-stat-capacity" class="font-bold text-slate-100 text-sm">--</span>
+          </div>
+          <div>
+            <span class="text-muted block">Confirmed RSVPs:</span>
+            <span id="roster-stat-count" class="font-bold text-emerald-400 text-sm">--</span>
+          </div>
+          <div>
+            <span class="text-muted block">Seats Available:</span>
+            <span id="roster-stat-available" class="font-bold text-accent text-sm">--</span>
+          </div>
+          <div>
+            <span class="text-muted block">Capacity Filled:</span>
+            <span id="roster-stat-percent" class="font-bold text-slate-100 text-sm">--%</span>
+          </div>
+        </div>
+
+        <!-- Roster Search & Filter (No Print) -->
+        <div class="flex items-center justify-between gap-3 mb-3 no-print">
+          <input
+            id="roster-search-input"
+            type="text"
+            placeholder="Search attendee by name, ID, or dept..."
+            class="field !py-1.5 text-xs max-w-sm"
+          />
+          <div class="flex items-center gap-2">
+            <button id="btn-export-csv" class="btn-ghost !py-1.5 !px-3 text-xs">
+              <span data-icon="download"></span> Export CSV
+            </button>
+            <button id="btn-print-roster" class="btn-primary !py-1.5 !px-3 text-xs">
+              <span data-icon="printer"></span> Print Roster
+            </button>
+          </div>
+        </div>
+
+        <!-- Attendee Table -->
+        <div class="flex-1 overflow-y-auto rounded-xl border border-line">
+          <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-elevated/90 sticky top-0 text-[11px] uppercase font-bold text-slate-300 border-b border-line">
+              <tr>
+                <th class="p-3 w-12 text-center">#</th>
+                <th class="p-3">Student Name</th>
+                <th class="p-3 font-mono">Campus ID</th>
+                <th class="p-3">Department</th>
+                <th class="p-3 font-mono">University Email</th>
+                <th class="p-3">RSVP Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="roster-table-body" class="divide-y divide-line/40"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: EDIT EVENT (CR only) -->
+    <!-- ============================================================ -->
+    <div
+      id="modal-edit-event"
+      class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 hidden"
+    >
+      <div class="panel max-w-xl w-full bg-surface border border-line">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-line">
+          <h3 class="text-lg font-bold text-slate-100">Edit Event Details</h3>
+          <button
+            type="button"
+            id="btn-close-edit"
+            class="p-1.5 rounded-lg bg-elevated hover:bg-line text-muted hover:text-white transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form id="edit-form" class="space-y-3">
+          <input type="hidden" id="edit-event-id" />
+          <div>
+            <label class="label" for="edit-title">Title</label>
+            <input id="edit-title" type="text" required class="field" />
+          </div>
+          <div>
+            <label class="label" for="edit-description">Description</label>
+            <textarea
+              id="edit-description"
+              required
+              rows="3"
+              class="field"
+            ></textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="label" for="edit-event_date">Date &amp; Time</label>
+              <input
+                id="edit-event_date"
+                type="datetime-local"
+                required
+                class="field"
+              />
+            </div>
+            <div>
+              <label class="label" for="edit-venue">Venue</label>
+              <input id="edit-venue" type="text" required class="field" />
+            </div>
+          </div>
+          <div>
+            <label class="label" for="edit-max_seats">Max Seats Capacity</label>
+            <input
+              id="edit-max_seats"
+              type="number"
+              min="1"
+              required
+              class="field font-mono"
+            />
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-3 border-t border-line">
+            <button
+              type="button"
+              class="btn-ghost !py-2"
+              onclick="closeEditModal()"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn-primary !py-2">
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TOAST NOTIFICATIONS CONTAINER -->
+    <!-- ============================================================ -->
+    <div
+      id="toast-container"
+      class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full"
+    ></div>
 
     <script src="/app.js"></script>
   </body>
